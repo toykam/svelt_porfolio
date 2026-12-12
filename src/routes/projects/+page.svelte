@@ -3,11 +3,22 @@
 
 	type Project = {
 		title: string;
-		links: { android: string; ios: string; web?: string };
+		links: { android: string; ios: string; web?: string; driver?: string };
 		image: string;
 		description: string;
 	};
 	const projects: Project[] = [
+		{
+			title: 'Etigo Rides',
+			links: {
+				android: 'https://play.google.com/store/apps/details?id=com.etigo.passenger',
+				ios: '',
+				driver: 'https://play.google.com/store/apps/details?id=com.etigo.driver'
+			},
+			image: '/projects/etigo-feature.png',
+			description:
+				'Etigo is a 100% electric ride-hailing platform with separate Passenger and Driver apps. It offers instant, scheduled, and third-party rides with upfront pricing, live ride tracking, and 4-digit PIN pickup verification.'
+		},
 		{
 			title: 'Carbin Africa',
 			links: {
@@ -239,6 +250,16 @@
 								class="group/btn relative flex min-w-[100px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 transition-all duration-300 hover:border-purple-500/50 hover:bg-zinc-700 hover:text-white hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]"
 							>
 								<span class="relative z-10">iOS</span>
+							</a>
+						{/if}
+
+						{#if links.driver}
+							<a
+								href={links.driver}
+								target="_blank"
+								class="group/btn relative flex min-w-[100px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 transition-all duration-300 hover:border-blue-500/50 hover:bg-zinc-700 hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+							>
+								<span class="relative z-10">Driver App</span>
 							</a>
 						{/if}
 
