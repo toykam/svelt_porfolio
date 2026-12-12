@@ -18,20 +18,19 @@
 			description:
 				"In today's digital landscape, sharing transaction receipts effortlessly is crucial for any fintech...",
 			url: 'https://dev.to/dev_toykam/creating-receipt-sharing-functionality-in-a-flutter-fintech-app-23g5',
-			date: 'Recent',
+			date: 'Oct 31, 2024',
 			source: 'Dev.to',
-			readTime: '5 min read',
+			readTime: '3 min read',
 			image:
 				'https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F2h0evmu3h11az56ednjf.jpeg'
 		},
 		{
 			title: 'Stop Feeding Your AI Agents Fluff: Introducing API to MOJ Converter',
-			description:
-				'🤖 The "Unstructured" Problem   We are living in the golden age of AI Agents. We want them to...',
+			description: 'We are living in the golden age of AI Agents. We want them to...',
 			url: 'https://dev.to/dev_toykam/stop-feeding-your-ai-agents-fluff-introducing-api-to-moj-converter-2g3b',
-			date: 'Recent',
+			date: 'Feb 19, 2026',
 			source: 'Dev.to',
-			readTime: '5 min read',
+			readTime: '2 min read',
 			image:
 				'https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9gwxnszixwt4cbey4y28.png'
 		},
@@ -40,9 +39,9 @@
 			description:
 				'While scrolling through Stack Overflow questions one day, I stumbled upon a piece of code that used...',
 			url: 'https://dev.to/dev_toykam/my-journey-into-nested-functions-in-dart-from-curiosity-to-clarity-2kc3',
-			date: 'Recent',
+			date: 'Nov 3, 2024',
 			source: 'Dev.to',
-			readTime: '5 min read',
+			readTime: '4 min read',
 			image:
 				'https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fy0qep5xnbjqr8izy3l1d.png'
 		},
@@ -52,9 +51,9 @@
 			description:
 				'In Software development, navigation is one of the most crucial parts of a user experience. So when I...',
 			url: 'https://dev.to/dev_toykam/why-abstracting-business-logic-from-the-start-saves-you-hours-of-refactoring-a-lesson-from-swapping-getx-to-gorouter-2bma',
-			date: 'Recent',
+			date: 'Nov 7, 2024',
 			source: 'Dev.to',
-			readTime: '5 min read',
+			readTime: '4 min read',
 			image:
 				'https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhn4yrm1o4akqg0l3lxpg.png'
 		}
@@ -94,19 +93,19 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="glass duration-400 group relative flex cursor-pointer flex-col items-center gap-6 overflow-hidden rounded-2xl p-6 transition-all hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] sm:flex-row"
-				in:fly={{ y: 30, duration: 500, delay: i * 150 }}
+				in:fly={{ y: 30, duration: 500, delay: i * 80 }}
 			>
 				<!-- Image Section (if available) -->
 				{#if post.image}
 					<div
-						class="relative h-48 w-full flex-shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-48"
+						class="relative aspect-[2/1] w-full flex-shrink-0 overflow-hidden rounded-xl bg-zinc-900 sm:w-56"
 					>
 						<img
 							src={post.image}
-							alt={post.title}
-							class="h-full w-full origin-center object-cover opacity-80 mix-blend-luminosity transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100 group-hover:mix-blend-normal"
+							alt=""
+							class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+							loading="lazy"
 						/>
-						<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
 					</div>
 				{/if}
 

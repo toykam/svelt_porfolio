@@ -2,6 +2,8 @@
 	import { fade, fly } from 'svelte/transition';
 	import '../app.css';
 	import { page } from '$app/stores';
+	import Icon from '@iconify/svelte';
+	import { socials } from '$lib/socials';
 
 	let menus = [
 		{ title: 'Home', path: '/' },
@@ -175,8 +177,22 @@
 
 	<!-- Footer -->
 	<footer
-		class="glass relative z-10 mt-auto w-full max-w-4xl rounded-t-3xl border-0 border-t border-zinc-800/50 py-8 text-center text-sm text-zinc-500"
+		class="glass relative z-10 mt-auto flex w-full max-w-4xl flex-col items-center gap-4 rounded-t-3xl border-0 border-t border-zinc-800/50 py-8 text-center text-sm text-zinc-500"
 	>
+		<div class="flex items-center gap-5">
+			{#each socials as social (social.label)}
+				<a
+					href={social.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={social.label}
+					title={social.label}
+					class="text-zinc-500 transition-colors duration-300 {social.hover}"
+				>
+					<Icon icon={social.icon} width="1.4em" height="1.4em" />
+				</a>
+			{/each}
+		</div>
 		<p>© {new Date().getFullYear()} Abdulkabir Toyyib. All rights reserved.</p>
 	</footer>
 </div>

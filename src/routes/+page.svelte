@@ -1,24 +1,20 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 	import { fade, fly, scale } from 'svelte/transition';
+	import { socials } from '$lib/socials';
 	let iconSize = 2;
 
 	const skills = [
-		{ icon: 'skill-icons:flutter-light', name: 'Flutter', delay: 100 },
-		{ icon: 'skill-icons:nodejs-light', name: 'Node.js', delay: 200 },
-		{ icon: 'skill-icons:php-light', name: 'PHP', delay: 300 },
-		{ icon: 'skill-icons:javascript', name: 'JavaScript', delay: 400 },
-		{ icon: 'skill-icons:typescript', name: 'TypeScript', delay: 500 },
-		{ icon: 'skill-icons:svelte', name: 'Svelte', delay: 600 },
-		{ icon: 'skill-icons:mysql-light', name: 'MySQL', delay: 700 },
-		{
-			icon: 'devicon-plain:mongodb-wordmark',
-			name: 'MongoDB',
-			style: 'color: #ffffff',
-			delay: 800
-		},
-		{ icon: 'skill-icons:graphql-light', name: 'GraphQL', delay: 900 },
-		{ icon: 'skill-icons:aws-light', name: 'AWS', delay: 1000 }
+		{ icon: 'skill-icons:flutter-light', name: 'Flutter' },
+		{ icon: 'skill-icons:nodejs-light', name: 'Node.js' },
+		{ icon: 'skill-icons:php-light', name: 'PHP' },
+		{ icon: 'skill-icons:javascript', name: 'JavaScript' },
+		{ icon: 'skill-icons:typescript', name: 'TypeScript' },
+		{ icon: 'skill-icons:svelte', name: 'Svelte' },
+		{ icon: 'skill-icons:mysql-light', name: 'MySQL' },
+		{ icon: 'skill-icons:mongodb', name: 'MongoDB' },
+		{ icon: 'skill-icons:graphql-light', name: 'GraphQL' },
+		{ icon: 'skill-icons:aws-light', name: 'AWS' }
 	];
 </script>
 
@@ -67,54 +63,57 @@
 			</p>
 		</div>
 
-		<!-- Social Links -->
+		<!-- Calls to action -->
 		<div
-			class="glass mt-8 flex items-center justify-center gap-6 rounded-full p-4"
-			in:fly={{ y: 30, duration: 600, delay: 800 }}
+			class="flex flex-col items-center gap-4 sm:flex-row"
+			in:fly={{ y: 30, duration: 600, delay: 700 }}
 		>
 			<a
-				target="_blank"
-				href="https://github.com/toykam"
-				class="text-zinc-400 transition-all duration-300 hover:scale-110 hover:text-white"
+				href="/projects"
+				class="rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-purple-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-purple-700/40"
 			>
-				<Icon icon="bi:github" width="{iconSize}em" height="{iconSize}em" />
+				View my work
 			</a>
 			<a
-				target="_blank"
-				href="https://x.com/dev_toykam"
-				class="text-zinc-400 transition-all duration-300 hover:scale-110 hover:text-blue-400"
-			>
-				<Icon icon="logos:twitter" width="{iconSize}em" height="{iconSize}em" />
-			</a>
-			<a
-				target="_blank"
 				href="mailto:kabirtoyyib19@gmail.com"
-				class="text-zinc-400 transition-all duration-300 hover:scale-110 hover:text-red-400"
+				class="rounded-full border border-zinc-700 bg-zinc-900/60 px-7 py-3 text-sm font-semibold text-zinc-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-500 hover:text-white"
 			>
-				<Icon icon="logos:google-gmail" width="{iconSize}em" height="{iconSize}em" />
-			</a>
-			<a
-				target="_blank"
-				href="https://www.linkedin.com/in/abdul-kabir-toyyib-61187a177/"
-				class="text-zinc-400 transition-all duration-300 hover:scale-110 hover:text-blue-500"
-			>
-				<Icon icon="skill-icons:linkedin" width="{iconSize}em" height="{iconSize}em" />
+				Get in touch
 			</a>
 		</div>
 
+		<!-- Social Links -->
+		<div
+			class="glass flex items-center justify-center gap-6 rounded-full p-4"
+			in:fly={{ y: 30, duration: 600, delay: 800 }}
+		>
+			{#each socials as social (social.label)}
+				<a
+					href={social.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={social.label}
+					title={social.label}
+					class="text-zinc-400 transition-all duration-300 hover:scale-110 {social.hover}"
+				>
+					<Icon icon={social.icon} width="{iconSize}em" height="{iconSize}em" />
+				</a>
+			{/each}
+		</div>
+
 		<!-- Tech Stack section -->
-		<div class="mt-20 w-full" in:fade={{ duration: 800, delay: 1000 }}>
+		<div class="mt-12 w-full" in:fade={{ duration: 600, delay: 900 }}>
 			<p class="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-zinc-500">
 				Technologies I Work With
 			</p>
 
 			<div class="mx-auto flex max-w-3xl flex-wrap justify-center gap-4 sm:gap-6">
-				{#each skills as skill}
+				{#each skills as skill, i (skill.name)}
 					<div
 						class="glass flex h-24 w-24 flex-col items-center justify-center gap-2 rounded-xl p-4 transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] sm:h-28 sm:w-28"
-						in:scale={{ duration: 400, delay: 1000 + skill.delay }}
+						in:scale={{ duration: 400, delay: 900 + i * 40 }}
 					>
-						<Icon icon={skill.icon} width="2.5em" height="2.5em" style={skill.style || ''} />
+						<Icon icon={skill.icon} width="2.5em" height="2.5em" />
 						<span class="text-xs font-medium text-zinc-400">{skill.name}</span>
 					</div>
 				{/each}

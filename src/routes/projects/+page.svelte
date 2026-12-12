@@ -5,6 +5,8 @@
 		title: string;
 		links: { android: string; ios: string; web?: string; driver?: string };
 		image: string;
+		/** Tailwind background class for images that need a solid backdrop (e.g. dark logos). */
+		imageBg?: string;
 		description: string;
 	};
 	const projects: Project[] = [
@@ -45,7 +47,7 @@
 			title: 'Just Own It',
 			links: {
 				android: 'https://play.google.com/store/apps/details?id=com.TDAfrica.justownitapp',
-				ios: 'https://play.google.com/store/apps/details?id=com.TDAfrica.justownitapp'
+				ios: 'https://apps.apple.com/ng/app/joi/id6459510124'
 			},
 			image:
 				'https://play-lh.googleusercontent.com/L5liNBiwws_5iqIBailXJGakiD-Y-DqxiMlcanjjrnDhoHR2u28fI63siYCtrdR__2bV=w480-h960-rw',
@@ -114,7 +116,7 @@
 				ios: '',
 				web: 'https://www.megapump.app/'
 			},
-			image: 'https://www.megapump.fun/api/og/home',
+			image: 'https://www.megapump.app/logo.png',
 			description: 'Launch, trade, and pump meme coins instantly on MegaPump.'
 		},
 		{
@@ -124,7 +126,7 @@
 				ios: '',
 				web: 'https://www.magicminting.xyz/'
 			},
-			image: '',
+			image: 'https://magicminting.xyz/og-image.png',
 			description: 'Summon unique digital artifacts generated from the ether on Base.'
 		},
 		{
@@ -146,11 +148,10 @@
 				web: 'https://www.omoluabiclothings.com/'
 			},
 			image: 'https://www.omoluabiclothings.com/logo.png',
+			imageBg: 'bg-stone-100',
 			description: 'Authentic Nigerian cultural fashion.'
 		}
 	];
-
-	let hoveredProject: string | null = null;
 </script>
 
 <svelte:head>
@@ -176,78 +177,44 @@
 		</p>
 	</div>
 
-	<div class="grid items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
-		{#each projects as { description, image, title, links }, i (title)}
-			<!-- svelte-ignore a11y-no-static-element-interactions -->
-			<div
-				class="glass group flex flex-col overflow-hidden rounded-2xl border border-zinc-800/50 transition-all duration-500 hover:-translate-y-2 hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)]"
-				in:fly={{ y: 50, duration: 600, delay: i * 100 }}
-				on:mouseenter={() => (hoveredProject = title)}
-				on:mouseleave={() => (hoveredProject = null)}
+	<div class="flex flex-wrap justify-center gap-8">
+		{#each projects as { description, image, imageBg, title, links }, i (title)}
+			<article
+				class="glass group flex w-full flex-col overflow-hidden rounded-2xl border border-zinc-800/50 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]"
+				in:fly={{ y: 30, duration: 500, delay: Math.min(i, 5) * 80 }}
 			>
 				<div
-					class="relative flex h-64 w-full items-center justify-center overflow-hidden border-b border-zinc-800 bg-zinc-900"
+					class="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-b border-zinc-800 {imageBg ??
+						'bg-zinc-900'}"
 				>
-					{#if links.web && hoveredProject === title}
-						<!-- Live Iframe Preview -->
-						<div
-							class="absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden bg-black"
-						>
-							<!-- We use a large iframe and scale it down to fit as a thumbnail so it looks like a mini browser -->
-							<div
-								class="pointe-events-none h-[800px] w-[1280px] origin-top-left scale-[0.3125] sm:scale-[0.27] md:scale-[0.25] lg:scale-[0.3]"
-							>
-								<iframe
-									src={links.web}
-									title="{title} Live Preview"
-									class="pointer-events-none h-[800px] w-[1280px] border-none opacity-90"
-									loading="lazy"
-								></iframe>
-							</div>
-						</div>
-					{:else}
-						<!-- Static Image Fallback -->
+					{#if !imageBg}
+						<!-- Blurred copy fills the frame so letterboxing blends with the artwork -->
 						<img
 							src={image}
-							alt={title}
-							class="h-full w-full object-cover object-center opacity-80 mix-blend-luminosity transition-transform duration-700 ease-in-out group-hover:scale-110 group-hover:opacity-100 group-hover:mix-blend-normal"
+							alt=""
+							aria-hidden="true"
+							class="absolute inset-0 h-full w-full scale-125 object-cover opacity-40 blur-2xl"
 							loading="lazy"
 						/>
 					{/if}
-
-					<div
-						class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent transition-opacity duration-300 {hoveredProject ===
-							title && links.web
-							? 'opacity-30'
-							: 'opacity-80'}"
-					></div>
-
-					{#if hoveredProject !== title || !links.web}
-						<h3
-							class="absolute bottom-4 left-6 text-2xl font-bold tracking-tight text-white drop-shadow-md transition-opacity duration-300"
-						>
-							{title}
-						</h3>
-					{/if}
-
-					{#if links.web}
-						<div
-							class="absolute right-4 top-4 flex items-center gap-1 rounded-full border border-purple-500/50 bg-purple-500/20 px-2 py-1 text-[10px] font-bold uppercase text-purple-300 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
-						>
-							<span class="h-2 w-2 animate-pulse rounded-full bg-purple-400"></span>
-							Live Preview
-						</div>
-					{/if}
+					<img
+						src={image}
+						alt="{title} preview"
+						class="relative h-full w-full object-contain {imageBg ? 'p-6' : ''}"
+						loading="lazy"
+					/>
 				</div>
 
 				<div class="flex flex-grow flex-col p-6">
-					<p class="flex-grow text-justify text-sm leading-relaxed text-zinc-400">{description}</p>
+					<h3 class="mb-3 text-xl font-bold tracking-tight text-white">{title}</h3>
+					<p class="flex-grow text-sm leading-relaxed text-zinc-400">{description}</p>
 
 					<div class="relative z-10 mt-6 flex flex-wrap gap-3">
 						{#if links.android.length > 0}
 							<a
 								href={links.android}
 								target="_blank"
+								rel="noopener noreferrer"
 								class="group/btn relative flex min-w-[100px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 transition-all duration-300 hover:border-blue-500/50 hover:bg-zinc-700 hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]"
 							>
 								<span class="relative z-10">Android</span>
@@ -258,6 +225,7 @@
 							<a
 								href={links.ios}
 								target="_blank"
+								rel="noopener noreferrer"
 								class="group/btn relative flex min-w-[100px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 transition-all duration-300 hover:border-purple-500/50 hover:bg-zinc-700 hover:text-white hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]"
 							>
 								<span class="relative z-10">iOS</span>
@@ -268,6 +236,7 @@
 							<a
 								href={links.driver}
 								target="_blank"
+								rel="noopener noreferrer"
 								class="group/btn relative flex min-w-[100px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 transition-all duration-300 hover:border-blue-500/50 hover:bg-zinc-700 hover:text-white hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]"
 							>
 								<span class="relative z-10">Driver App</span>
@@ -278,6 +247,7 @@
 							<a
 								href={links.web}
 								target="_blank"
+								rel="noopener noreferrer"
 								class="group/btn relative flex min-w-[100px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/80 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 transition-all duration-300 hover:border-emerald-500/50 hover:bg-zinc-700 hover:text-white hover:shadow-[0_0_15px_rgba(16,185,129,0.3)]"
 							>
 								<span class="relative z-10">Web</span>
@@ -285,7 +255,7 @@
 						{/if}
 					</div>
 				</div>
-			</div>
+			</article>
 		{/each}
 	</div>
 </div>
