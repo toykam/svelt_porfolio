@@ -31,6 +31,17 @@
 				'Carbin Africa is your ultimate automotive business partner, connecting Car Agents with a wide network of Car Dealers, offering an extensive and real-time selection of vehicles at competitive prices. With Carbin, you can effortlessly search for cars, book inspections, and manage your sales—all from one powerful platform.'
 		},
 		{
+			title: 'GameLounge',
+			links: {
+				android: '',
+				ios: '',
+				web: 'https://gamelounge.app'
+			},
+			image: 'https://gamelounge.app/media/og-banner.png',
+			description:
+				'Play WHOT, Ayo, Ludo, Chess, Scrabble, Quoridor, word games and more right in your browser with no download. Share a room link on WhatsApp, use built-in voice chat, play AI bots, join weekend tournaments, and share match replays.'
+		},
+		{
 			title: 'Just Own It',
 			links: {
 				android: 'https://play.google.com/store/apps/details?id=com.TDAfrica.justownitapp',
